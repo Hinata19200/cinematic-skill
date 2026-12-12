@@ -1,0 +1,33 @@
+
+name: Cinematic Film Setup Check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  setup-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run official setup checker
+        working-directory: skills/cinematic-film
+        run: python scripts/check_setup.py
+        
